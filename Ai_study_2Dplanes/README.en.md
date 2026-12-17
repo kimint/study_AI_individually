@@ -22,6 +22,7 @@ All results are on synthetic data that I generated, averaged over 5 seeds.
 | Is a single 2D plane enough? | **No.** With 8 values, 1 plane gives 54%; it takes 4 planes to reach 95% |
 | Can an object be stored as a matrix? | With 4 planes, 40 numbers are enough to read feature values with 94% accuracy (the original has 64) |
 | Does consulting a related feature help? | Clearly only when the features were learned separately (39% → 53% when the feature is faint) |
+| Can a relation become a new plane? | The 8 frequent combinations became a concept plane. Accuracy is similar to the relation matrix, and 41% of exceptions are recognized |
 
 ## What I learned, and limitations
 
@@ -55,6 +56,7 @@ This project does not propose a new method. It shares its principles with the wo
     python experiment_objects.py    # results_objects.json
     python experiment_layout.py     # results_layout.json
     python experiment_relations.py  # results_relations.json
+    python experiment_concepts.py   # results_concepts.json
     python visualize.py             # viewer.html
 
 Tested with Python 3.14 on WSL Ubuntu. It runs on the CPU if there is no GPU.
@@ -65,6 +67,7 @@ To use `viewer.html`, download it and open it in a browser. The button at the to
 - `plane_memory.py` the plane model
 - `object_memory.py` a memory that stores one matrix per object
 - `relations.py` finds related features and consults them when the answer is unclear
+- `concepts.py` when a relation is found, creates a new plane (concept plane) from the combinations that often occur
 - `world.py` synthetic data
 - `viewer.html` an interactive view of the planes (`visualize.py` builds it from `viewer_template.html`)
 
@@ -142,3 +145,29 @@ When it is less than 90% sure from one plane alone, it uses this matrix to consu
 - A plane that learned from related data has already absorbed the relation, so consulting it again counts the same evidence twice.
   The model therefore checks on 500 objects with known answers whether the relation helps, and turns it off if not (`Relations.check`).
 - With features learned separately and 50% paired, this check wrongly turned off a useful relation in 1 of 5 runs.
+
+## 5. Turning a relation into a new 2D plane (`concepts.py`, `experiment_concepts.py`)
+
+The relation matrix in section 4 is a table, not a plane. So when two related features are found, a new plane is created whose values are **combinations that often occur together** (for example, yellow+sour).
+Only combinations that occur at least twice as often as they would if all combinations were equally likely are chosen, and the plane is built from the stored objects' positions on the two planes alone (no originals needed).
+Objects far from every concept point are treated as "exceptions" and the plane is not consulted for them. The comparison uses the same world, seeds, and objects as section 4.
+
+| How it learned | Test condition | Never consults | Relation matrix (section 4) | Concept plane |
+|---|---|---|---|---|
+| Features learned separately | Normal | 94.5% | 96.6% | 96.4% |
+| | Twice the noise | 87.5% | 91.0% | 90.3% |
+| | Feature asked about is faint | 38.6% | 52.6% | 51.2% |
+| Learned from related data from the start | Normal | 92.4% | 91.4% | 92.1% |
+| | Twice the noise | 90.2% | 90.1% | 90.1% |
+| | Feature asked about is faint | 77.2% | 79.2% | 77.7% |
+
+- Exactly 8 concepts (the real number of paired combinations) were created every time, and no plane was ever made for unrelated features.
+- The new row of stored objects (which concept it is) could be filled without the originals. For objects that follow the pairing, 99.5% were filled correctly.
+- 41% of exceptions that break the pairing were recognized as exceptions (11% with 50% paired, 52% with 95% paired). 2.8% of objects that follow the pairing were wrongly flagged.
+- Exceptions lost a little less (95% paired, faint: never consults 39.3%, relation matrix 33.4%, concept plane 36.7%).
+- But the stronger the relation, the lower the overall accuracy compared with the relation matrix (95% paired, faint: 57.9% against 52.6%).
+  This seems to be because a faint feature moves the object away from the concept points so it is treated as an exception more often, and because the concept plane also looks at the faint feature's position.
+
+Conclusion: turning the relation into a plane gave accuracy similar to the relation matrix. What it adds is that **the new concept becomes a plane you can see, and exceptions are partly recognized**.
+I also tried merging two planes into one with point-line duality (the intersection of the dual lines), but different combinations landed on the same point, and intersections flew far away when the two lines were nearly parallel, so I did not use it
+(with 4 values, combinations read correctly: 89% reading separately, 63% with the dual).
