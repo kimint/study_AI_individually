@@ -1,0 +1,414 @@
+{
+ "accuracy": {
+  "circle_V4_S1": {
+   "acc": {
+    "mean": 0.9644,
+    "sd": 0.0232
+   }
+  },
+  "circle_V4_S4": {
+   "acc": {
+    "mean": 0.993,
+    "sd": 0.0072
+   }
+  },
+  "circle_V4_S16": {
+   "acc": {
+    "mean": 0.9954,
+    "sd": 0.0048
+   }
+  },
+  "circle_V8_S1": {
+   "acc": {
+    "mean": 0.5216,
+    "sd": 0.05
+   }
+  },
+  "circle_V8_S4": {
+   "acc": {
+    "mean": 0.905,
+    "sd": 0.0244
+   }
+  },
+  "circle_V8_S16": {
+   "acc": {
+    "mean": 0.9624,
+    "sd": 0.0139
+   }
+  },
+  "circle_V16_S1": {
+   "acc": {
+    "mean": 0.2066,
+    "sd": 0.0318
+   }
+  },
+  "circle_V16_S4": {
+   "acc": {
+    "mean": 0.5902,
+    "sd": 0.0443
+   }
+  },
+  "circle_V16_S16": {
+   "acc": {
+    "mean": 0.848,
+    "sd": 0.0245
+   }
+  },
+  "circle_V32_S1": {
+   "acc": {
+    "mean": 0.0652,
+    "sd": 0.0045
+   }
+  },
+  "circle_V32_S4": {
+   "acc": {
+    "mean": 0.202,
+    "sd": 0.0279
+   }
+  },
+  "circle_V32_S16": {
+   "acc": {
+    "mean": 0.5134,
+    "sd": 0.024
+   }
+  },
+  "fixed_V4_S1": {
+   "acc": {
+    "mean": 0.9804,
+    "sd": 0.0127
+   }
+  },
+  "fixed_V4_S4": {
+   "acc": {
+    "mean": 0.996,
+    "sd": 0.0055
+   }
+  },
+  "fixed_V4_S16": {
+   "acc": {
+    "mean": 0.9968,
+    "sd": 0.0031
+   }
+  },
+  "fixed_V8_S1": {
+   "acc": {
+    "mean": 0.544,
+    "sd": 0.0117
+   }
+  },
+  "fixed_V8_S4": {
+   "acc": {
+    "mean": 0.9452,
+    "sd": 0.0151
+   }
+  },
+  "fixed_V8_S16": {
+   "acc": {
+    "mean": 0.9698,
+    "sd": 0.0069
+   }
+  },
+  "fixed_V16_S1": {
+   "acc": {
+    "mean": 0.1926,
+    "sd": 0.0199
+   }
+  },
+  "fixed_V16_S4": {
+   "acc": {
+    "mean": 0.6826,
+    "sd": 0.0163
+   }
+  },
+  "fixed_V16_S16": {
+   "acc": {
+    "mean": 0.8882,
+    "sd": 0.0093
+   }
+  },
+  "fixed_V32_S1": {
+   "acc": {
+    "mean": 0.0698,
+    "sd": 0.0103
+   }
+  },
+  "fixed_V32_S4": {
+   "acc": {
+    "mean": 0.2472,
+    "sd": 0.0168
+   }
+  },
+  "fixed_V32_S16": {
+   "acc": {
+    "mean": 0.5796,
+    "sd": 0.0237
+   }
+  }
+ },
+ "change": {
+  "circle_K7_S1": {
+   "read_before": {
+    "mean": 0.6209,
+    "sd": 0.0211
+   },
+   "find_before": {
+    "mean": 0.9968,
+    "sd": 0.0013
+   },
+   "read_after": {
+    "mean": 0.4428,
+    "sd": 0.0157
+   },
+   "pointer_after": {
+    "mean": 0.6209,
+    "sd": 0.0211
+   },
+   "find_after": {
+    "mean": 0.6376,
+    "sd": 0.0331
+   }
+  },
+  "fixed_K7_S1": {
+   "read_before": {
+    "mean": 0.6178,
+    "sd": 0.0152
+   },
+   "find_before": {
+    "mean": 0.9964,
+    "sd": 0.0017
+   },
+   "read_after": {
+    "mean": 0.5772,
+    "sd": 0.0179
+   },
+   "pointer_after": {
+    "mean": 0.6178,
+    "sd": 0.0152
+   },
+   "find_after": {
+    "mean": 0.9468,
+    "sd": 0.0087
+   }
+  },
+  "circle_K7_S4": {
+   "read_before": {
+    "mean": 0.9391,
+    "sd": 0.0038
+   },
+   "find_before": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "read_after": {
+    "mean": 0.2629,
+    "sd": 0.0053
+   },
+   "pointer_after": {
+    "mean": 0.9391,
+    "sd": 0.0038
+   },
+   "find_after": {
+    "mean": 0.0242,
+    "sd": 0.0046
+   }
+  },
+  "fixed_K7_S4": {
+   "read_before": {
+    "mean": 0.9578,
+    "sd": 0.0047
+   },
+   "find_before": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "read_after": {
+    "mean": 0.9578,
+    "sd": 0.0046
+   },
+   "pointer_after": {
+    "mean": 0.9578,
+    "sd": 0.0047
+   },
+   "find_after": {
+    "mean": 0.9992,
+    "sd": 0.0007
+   }
+  },
+  "circle_K7_S16": {
+   "read_before": {
+    "mean": 0.9641,
+    "sd": 0.0079
+   },
+   "find_before": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "read_after": {
+    "mean": 0.0564,
+    "sd": 0.007
+   },
+   "pointer_after": {
+    "mean": 0.9641,
+    "sd": 0.0079
+   },
+   "find_after": {
+    "mean": 0.0004,
+    "sd": 0.0005
+   }
+  },
+  "fixed_K7_S16": {
+   "read_before": {
+    "mean": 0.9756,
+    "sd": 0.0028
+   },
+   "find_before": {
+    "mean": 1.0,
+    "sd": 0.0
+   },
+   "read_after": {
+    "mean": 0.9756,
+    "sd": 0.0028
+   },
+   "pointer_after": {
+    "mean": 0.9756,
+    "sd": 0.0028
+   },
+   "find_after": {
+    "mean": 0.9996,
+    "sd": 0.0005
+   }
+  },
+  "circle_K4_S1": {
+   "read_before": {
+    "mean": 0.9457,
+    "sd": 0.0183
+   },
+   "find_before": {
+    "mean": 0.9722,
+    "sd": 0.0037
+   },
+   "read_after": {
+    "mean": 0.22,
+    "sd": 0.0134
+   },
+   "pointer_after": {
+    "mean": 0.9457,
+    "sd": 0.0183
+   },
+   "find_after": {
+    "mean": 0.0034,
+    "sd": 0.0016
+   }
+  },
+  "fixed_K4_S1": {
+   "read_before": {
+    "mean": 0.9396,
+    "sd": 0.0163
+   },
+   "find_before": {
+    "mean": 0.9708,
+    "sd": 0.0036
+   },
+   "read_after": {
+    "mean": 0.7012,
+    "sd": 0.0315
+   },
+   "pointer_after": {
+    "mean": 0.9396,
+    "sd": 0.0163
+   },
+   "find_after": {
+    "mean": 0.5296,
+    "sd": 0.0713
+   }
+  },
+  "circle_K4_S4": {
+   "read_before": {
+    "mean": 0.9871,
+    "sd": 0.0068
+   },
+   "find_before": {
+    "mean": 0.987,
+    "sd": 0.0013
+   },
+   "read_after": {
+    "mean": 0.1467,
+    "sd": 0.0381
+   },
+   "pointer_after": {
+    "mean": 0.9871,
+    "sd": 0.0068
+   },
+   "find_after": {
+    "mean": 0.0026,
+    "sd": 0.0015
+   }
+  },
+  "fixed_K4_S4": {
+   "read_before": {
+    "mean": 0.9771,
+    "sd": 0.0126
+   },
+   "find_before": {
+    "mean": 0.9822,
+    "sd": 0.0026
+   },
+   "read_after": {
+    "mean": 0.9768,
+    "sd": 0.0129
+   },
+   "pointer_after": {
+    "mean": 0.9771,
+    "sd": 0.0126
+   },
+   "find_after": {
+    "mean": 0.9436,
+    "sd": 0.0069
+   }
+  },
+  "circle_K4_S16": {
+   "read_before": {
+    "mean": 0.9874,
+    "sd": 0.0072
+   },
+   "find_before": {
+    "mean": 0.9886,
+    "sd": 0.0022
+   },
+   "read_after": {
+    "mean": 0.0098,
+    "sd": 0.0045
+   },
+   "pointer_after": {
+    "mean": 0.9874,
+    "sd": 0.0072
+   },
+   "find_after": {
+    "mean": 0.0004,
+    "sd": 0.0005
+   }
+  },
+  "fixed_K4_S16": {
+   "read_before": {
+    "mean": 0.9854,
+    "sd": 0.0085
+   },
+   "find_before": {
+    "mean": 0.9872,
+    "sd": 0.0027
+   },
+   "read_after": {
+    "mean": 0.9854,
+    "sd": 0.0085
+   },
+   "pointer_after": {
+    "mean": 0.9854,
+    "sd": 0.0085
+   },
+   "find_after": {
+    "mean": 0.9646,
+    "sd": 0.0051
+   }
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "1": {
+  "read": {
+   "mean": 0.5319,
+   "sd": 0.0182
+  },
+  "id_position": {
+   "mean": 0.995,
+   "sd": 0.0019
+  },
+  "id_pointer": {
+   "mean": 0.4376,
+   "sd": 0.0058
+  },
+  "id_raw": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "before_position": {
+   "mean": 0.6192,
+   "sd": 0.0353
+  },
+  "before_pointer": {
+   "mean": 0.6192,
+   "sd": 0.0353
+  },
+  "after_position": {
+   "mean": 0.5786,
+   "sd": 0.0368
+  },
+  "after_pointer": {
+   "mean": 0.6192,
+   "sd": 0.0353
+  },
+  "after_reencoded": {
+   "mean": 0.5426,
+   "sd": 0.0345
+  },
+  "numbers_position": {
+   "mean": 10.0,
+   "sd": 0.0
+  },
+  "numbers_pointer": {
+   "mean": 5.0,
+   "sd": 0.0
+  },
+  "numbers_raw": {
+   "mean": 64.0,
+   "sd": 0.0
+  }
+ },
+ "4": {
+  "read": {
+   "mean": 0.94,
+   "sd": 0.0062
+  },
+  "id_position": {
+   "mean": 0.9998,
+   "sd": 0.0004
+  },
+  "id_pointer": {
+   "mean": 0.8442,
+   "sd": 0.0113
+  },
+  "id_raw": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "before_position": {
+   "mean": 0.9506,
+   "sd": 0.0203
+  },
+  "before_pointer": {
+   "mean": 0.9506,
+   "sd": 0.0203
+  },
+  "after_position": {
+   "mean": 0.9502,
+   "sd": 0.0202
+  },
+  "after_pointer": {
+   "mean": 0.9506,
+   "sd": 0.0203
+  },
+  "after_reencoded": {
+   "mean": 0.9394,
+   "sd": 0.0212
+  },
+  "numbers_position": {
+   "mean": 40.0,
+   "sd": 0.0
+  },
+  "numbers_pointer": {
+   "mean": 5.0,
+   "sd": 0.0
+  },
+  "numbers_raw": {
+   "mean": 64.0,
+   "sd": 0.0
+  }
+ },
+ "16": {
+  "read": {
+   "mean": 0.9648,
+   "sd": 0.0038
+  },
+  "id_position": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "id_pointer": {
+   "mean": 0.898,
+   "sd": 0.0043
+  },
+  "id_raw": {
+   "mean": 1.0,
+   "sd": 0.0
+  },
+  "before_position": {
+   "mean": 0.9734,
+   "sd": 0.0104
+  },
+  "before_pointer": {
+   "mean": 0.9734,
+   "sd": 0.0104
+  },
+  "after_position": {
+   "mean": 0.9734,
+   "sd": 0.0104
+  },
+  "after_pointer": {
+   "mean": 0.9734,
+   "sd": 0.0104
+  },
+  "after_reencoded": {
+   "mean": 0.973,
+   "sd": 0.0077
+  },
+  "numbers_position": {
+   "mean": 160.0,
+   "sd": 0.0
+  },
+  "numbers_pointer": {
+   "mean": 5.0,
+   "sd": 0.0
+  },
+  "numbers_raw": {
+   "mean": 64.0,
+   "sd": 0.0
+  }
+ }
+}

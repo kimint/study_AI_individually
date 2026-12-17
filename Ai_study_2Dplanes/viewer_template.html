@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D 평면 기억 AI</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--s:#fff;--t:#191919;--t2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--c1:#257de0;--c2:#f47230;--c3:#00b894;--bad:#dc3c3d;--o1:#84b9f3;--o2:#338ced;--o3:#1b64be;--o4:#0e3d7e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--s:#191919;--t:#efefef;--t2:#9c9c9c;--grid:#303030;--axis:#474747;--c1:#338ced;--c2:#e76624;--c3:#00a888;--o1:#b6d5f8;--o2:#6aabf1;--o3:#338ced;--o4:#1b64be}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--t);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 4px}p{margin:0 0 14px;color:var(--t2);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--axis);background:var(--s);color:var(--t);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1);font-weight:600}button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+#answer{min-height:26px;color:var(--t);font-weight:600}
+#planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--s);border-radius:12px;padding:10px;border:1px solid var(--grid)}.card.on{border-color:var(--c1);box-shadow:0 0 0 1px var(--c1)}.card.off{opacity:.4}
+.card b{font-size:14px}.card span{color:var(--t2);font-size:12px;float:right}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--t);font-size:13px}svg .t2{fill:var(--t2);font-size:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}.charts .card{padding:16px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--t2);font-size:13px;margin:4px 0 8px}.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#tip{position:fixed;pointer-events:none;background:var(--t);color:var(--s);padding:6px 10px;border-radius:6px;font-size:13px;display:none;white-space:pre}
+#matrix{font-size:14px}#matrix tr.on td{font-weight:600;box-shadow:inset 0 -2px 0 var(--c2)}
+table{border-collapse:collapse;font-size:13px;margin-top:8px}td,th{padding:4px 12px 4px 0;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;color:var(--t2);font-size:13px;margin-top:8px}
+</style></head><body><main>
+<h1>특성마다 2D 평면을 갖는 AI</h1>
+<p>물건 하나를 보여 주고 질문하면, 질문이 평면을 고르고 물건이 그 평면 위의 한 점이 됩니다. 가장 가까운 값이 답입니다. 데이터는 모두 합성한 것입니다.</p>
+<div class="bar" id="qs"></div><div class="bar"><button id="next">다른 물건 보기</button><span id="answer" aria-live="polite"></span></div>
+<div id="planes"></div>
+<div class="card" style="margin-top:12px"><b id="mt"></b><table id="matrix"></table></div>
+<div class="bar"><span>특성당 학습한 예제 수</span><span id="steps" class="bar" style="margin:0"></span></div>
+<p>큰 점은 값, 작은 점은 시험용 물건 60개입니다. 붉은 ×는 틀린 물건입니다.</p>
+<h2>실험 결과</h2><p>시드 5개의 평균 정확도입니다. 점에 마우스를 올리면 값이 보입니다.</p>
+<div class="charts"><div class="card" id="ca"></div><div class="card" id="cb"></div></div>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/null,$=s=>document.querySelector(s);let step=D.steps.length-1,obj=0,ask=0;
+const NEW=D.names.length;
+function btn(box,txt,on,f){const b=document.createElement('button');b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=f;box.append(b)}
+function draw(){
+ const qs=$('#qs');qs.replaceChildren();D.names.forEach(([n],i)=>btn(qs,n+'?',ask===i,()=>{ask=i;draw()}));btn(qs,'가격? (안 배운 질문)',ask===NEW,()=>{ask=NEW;draw()});
+ const st=$('#steps');st.replaceChildren();D.steps.forEach((n,i)=>btn(st,n.toLocaleString(),step===i,()=>{step=i;draw()}));
+ const box=$('#planes');box.replaceChildren();
+ D.snaps[step].forEach((p,f)=>{
+  const all=p.points.concat(p.objects),m=Math.max(...all.flat().map(Math.abs))*1.12,S=a=>100+a/m*88,Y=a=>100-a/m*88;
+  let g=`<line x1="12" x2="188" y1="100" y2="100" stroke="var(--grid)"/><line y1="12" y2="188" x1="100" x2="100" stroke="var(--grid)"/>`,ok=0;
+  p.objects.forEach((o,i)=>{const good=D.names[f][1][p.pred[i]]===D.names[f][1][D.truth[i][f]];ok+=good;const x=S(o[0]),y=Y(o[1]);
+   g+=good?`<circle cx="${x}" cy="${y}" r="2.5" fill="var(--c1)" opacity=".45"/>`:`<path d="M${x-3} ${y-3}l6 6m0-6l-6 6" stroke="var(--bad)" stroke-width="2"/>`});
+  const on=ask===f;let best=p.labels.indexOf(D.names[f][1][p.pred[obj]]);
+  if(on){const o=p.objects[obj],b=p.points[best];g+=`<line x1="${S(o[0])}" y1="${Y(o[1])}" x2="${S(b[0])}" y2="${Y(b[1])}" stroke="var(--c2)" stroke-width="2"/><circle cx="${S(o[0])}" cy="${Y(o[1])}" r="6" fill="var(--c2)" stroke="var(--s)" stroke-width="2"/>`}
+  p.points.forEach((c,i)=>{const x=S(c[0]),y=Y(c[1]);g+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--t)" stroke="var(--s)" stroke-width="2"/><text x="${Math.min(172,Math.max(28,x))}" y="${y>100?y+20:y-12}" text-anchor="middle" style="paint-order:stroke;stroke:var(--s);stroke-width:4px;font-weight:600">${p.labels[i]}</text>`});
+  const d=document.createElement('div');d.className='card '+(on?'on':'off');d.innerHTML=`<b>${D.names[f][0]} 평면</b><span>${ok}/60 정답</span><svg viewBox="0 0 200 200" role="img" aria-label="${D.names[f][0]} 평면">${g}</svg>`;box.append(d)});
+ $('#mt').textContent=`물건 ${obj+1}의 매트릭스`;$('#matrix').innerHTML='<tr><th>행 (평면)</th><th>x</th><th>y</th><th>포인터</th></tr>'+D.snaps[step].map((p,f)=>{const o=p.objects[obj];return `<tr class="${ask===f?'on':''}"><td>${D.names[f][0]}</td><td>${o[0].toFixed(2)}</td><td>${o[1].toFixed(2)}</td><td>→ ${D.names[f][1][p.pred[obj]]}</td></tr>`}).join('');
+ if(ask===NEW)$('#answer').textContent='가까운 포인터가 없음 → "모른다" (배우면 새 평면이 생김)';
+ else{const p=D.snaps[step][ask],n=D.names[ask][1],a=n[p.pred[obj]],t=n[D.truth[obj][ask]];$('#answer').textContent=`물건 ${obj+1}: ${D.names[ask][0]} → ${a} ${a===t?'(정답)':`(오답, 정답은 ${t})`}`}}
+$('#next').onclick=()=>{obj=(obj+1)%60;draw()};
+function line(el,title,sub,xs,xl,series){
+ const L=40,R=408,T=12,B=210,X=i=>L+(R-L)*i/(xs.length-1),Y=v=>B-(B-T)*v;let g='';
+ [0,.25,.5,.75,1].forEach(v=>g+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(${v?'--grid':'--axis'})"/><text class="t2" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
+ xs.forEach((x,i)=>g+=`<text class="t2" x="${X(i)}" y="${B+18}" text-anchor="middle">${x}</text>`);g+=`<text class="t2" x="${(L+R)/2}" y="${B+38}" text-anchor="middle">${xl}</text>`;
+ series.forEach(s=>{g+=`<polyline points="${s.y.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`;s.y.forEach((v,i)=>g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${s.c}" stroke="var(--s)" stroke-width="2"/>`)});
+ xs.forEach((x,i)=>g+=`<rect data-i="${i}" x="${X(i)-30}" y="${T}" width="60" height="${B-T}" fill="transparent"/>`);
+ const pc=v=>(v*100).toFixed(1)+'%';
+ $(el).innerHTML=`<b>${title}</b><div style="color:var(--t2);font-size:13px">${sub}</div><div class="lg">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div><svg viewBox="0 0 420 252">${g}</svg><details><summary>표로 보기</summary><table><tr><th>${xl}</th>${xs.map(x=>`<th>${x}</th>`).join('')}</tr>${series.map(s=>`<tr><td>${s.n}</td>${s.y.map(v=>`<td>${pc(v)}</td>`).join('')}</tr>`).join('')}</table></details>`;
+ const tip=$('#tip');$(el).querySelectorAll('rect').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i;tip.textContent=`${xl}: ${xs[i]}\n`+series.map(s=>`${s.n}: ${pc(s.y[i])}`).join('\n');tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-240)+'px';tip.style.top=e.clientY+14+'px'};r.onmouseleave=()=>tip.style.display='none'})}
+const A=D.res.A,B=D.res.B2;
+line('#ca','특성을 하나씩 차례로 배울 때','지금까지 배운 모든 특성의 평균 정확도',[1,2,3,4,5],'배운 특성 수',[{n:'2D 평면',c:'var(--c1)',y:A.fixed.mean},{n:'보통 신경망 (순차 학습)',c:'var(--c2)',y:A.mlp_seq.mean},{n:'특성별 선형 분류기',c:'var(--c3)',y:A.linear_per_feature.mean}]);
+line('#cb','한 특성에 값이 많아질 때','값 개수별, 사용한 평면 장수에 따른 정확도',[1,2,4,8,16],'특성 하나가 쓰는 2D 평면 장수',[4,8,16,32].map((V,i)=>({n:`값 ${V}개`,c:`var(--o${i+1})`,y:B[V].acc.mean})));
+draw();
+</script></body></html>

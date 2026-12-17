@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pt
+
+# 아직 정리하지 않은 프로젝트 (용량과 데이터 출처 확인 후 추가)
+Ai_study_hashandConvex/
