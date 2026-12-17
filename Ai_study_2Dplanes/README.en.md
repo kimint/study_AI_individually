@@ -13,7 +13,7 @@ A question ("What color is it?") selects a plane, the object becomes a point on 
 
 ## Results at a glance
 
-All results are on synthetic data that I generated, averaged over 5 seeds.
+The MNIST row uses a public dataset (3 seeds); the others are on synthetic data that I generated (5 seeds).
 
 | Question | Result |
 |---|---|
@@ -22,6 +22,7 @@ All results are on synthetic data that I generated, averaged over 5 seeds.
 | Is a single 2D plane enough? | **No.** With 8 values, 1 plane gives 54%; it takes 4 planes to reach 95% |
 | Can an object be stored as a matrix? | With 4 planes, 40 numbers are enough to read feature values with 94% accuracy (the original has 64) |
 | Does consulting a related feature help? | Clearly only when the features were learned separately (39% → 53% when the feature is faint) |
+| Does it avoid forgetting on real data? | **75.0%** after learning MNIST digits one after another, against 19.8% for an ordinary neural network. But without projection it is 83.8%, so reducing to 2D costs a lot |
 | Can a relation become a new plane? | The 8 frequent combinations became a concept plane. Accuracy is similar to the relation matrix, and 41% of exceptions are recognized |
 
 ## What I learned, and limitations
@@ -33,7 +34,7 @@ All results are on synthetic data that I generated, averaged over 5 seeds.
 - The row for a new feature stays empty until the object is seen again.
 - The question vectors are far apart, which makes this an easy setting. Choosing the plane may be harder with real sentences.
 - The neural network was scored only among the values of the feature being asked about, which favors the neural network.
-- **I have not tested this on real data yet.**
+- **On real images (MNIST, dSprites), reducing to 2D loses a lot.** Not forgetting held, but accuracy is much lower than without projection (section 6).
 
 ## Related work
 
@@ -57,6 +58,8 @@ This project does not propose a new method. It shares its principles with the wo
     python experiment_layout.py     # results_layout.json
     python experiment_relations.py  # results_relations.json
     python experiment_concepts.py   # results_concepts.json
+    python benchmarks.py download   # get the public datasets (data/)
+    python benchmarks.py            # results_benchmarks.json
     python visualize.py             # viewer.html
 
 Tested with Python 3.14 on WSL Ubuntu. It runs on the CPU if there is no GPU.
@@ -69,6 +72,7 @@ To use `viewer.html`, download it and open it in a browser. The button at the to
 - `relations.py` finds related features and consults them when the answer is unclear
 - `concepts.py` when a relation is found, creates a new plane (concept plane) from the combinations that often occur
 - `world.py` synthetic data
+- `benchmarks.py` experiments on public datasets (dSprites, Split MNIST)
 - `viewer.html` an interactive view of the planes (`visualize.py` builds it from `viewer_template.html`)
 
 ## How this was made
@@ -171,3 +175,30 @@ Objects far from every concept point are treated as "exceptions" and the plane i
 Conclusion: turning the relation into a plane gave accuracy similar to the relation matrix. What it adds is that **the new concept becomes a plane you can see, and exceptions are partly recognized**.
 I also tried merging two planes into one with point-line duality (the intersection of the dual lines), but different combinations landed on the same point, and intersections flew far away when the two lines were nearly parallel, so I did not use it
 (with 4 values, combinations read correctly: 89% reading separately, 63% with the dual).
+
+## 6. Public datasets (`benchmarks.py`, average of 3 seeds)
+
+Get the data with `python benchmarks.py download` (dSprites 19MB, MNIST 11MB, not included in the repository). Every number is the average accuracy over all tasks learned so far, measured after the last task.
+
+| Method | dSprites (4 features) | Split MNIST, task-incremental | Split MNIST, class-incremental |
+|---|---|---|---|
+| 1 plane | 23.6% | 96.4% | 34.8% |
+| 4 planes | 36.7% | 96.4% | 70.1% |
+| 16 planes | 39.0% | 96.4% | 75.0% |
+| All dimensions, no projection | 63.5% | 96.4% | 83.8% |
+| Ordinary neural network (one by one) | 42.6% | 72.0% | 19.8% |
+| Linear classifier per feature (task) | 66.0% | 98.6% | - |
+| Ordinary neural network (all at once, upper bound) | 72.8% | 99.4% | 97.0% |
+| Random guess | 18.8% | 50% | 10% |
+
+- **dSprites**: images of white shapes. The model learned shape (3), scale (6), horizontal position (8 bins), and vertical position (8 bins) one after another. Rotation is not asked about; it only varies within the images.
+- **Split MNIST, task-incremental**: five tasks (0/1, 2/3, …), each with its own question. Each task has only 2 values, so the number of planes makes no difference.
+- **Split MNIST, class-incremental**: one question, "Which digit is it?". Each new digit adds a value to the same plane, and the answer can be any digit learned so far.
+
+What I learned:
+
+- **Not forgetting held on real data too.** In the class-incremental setting, where old data is never seen again, the ordinary neural network collapsed to 19.8% (a well-known effect), while 16 planes kept 75.0%.
+- **But the loss from reducing to 2D is much larger than on synthetic data.** Answering with the nearest value's average image, without projection, gives 83.8% (MNIST) and 63.5% (dSprites); reducing to planes drops this to 75.0% and 39.0%.
+  Unlike the synthetic data, the average images of different values in real images look alike, so the projection that fits value points to fixed positions seems to amplify noise a lot.
+- **Features that are not linearly related to the pixels, like shape, are barely learned.** Right after learning only dSprites shape, accuracy was 38.3% with 16 planes and 42.3% without projection, close to a random guess (33.3%). An ordinary neural network on the same data reached 56.5%.
+- With a question per task (task-incremental), planes are far better than a neural network learning one task at a time (96.4% against 72.0%), but below a linear classifier per task (98.6%).

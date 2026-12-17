@@ -8,3 +8,6 @@ __pycache__/
 
 # 다른 문서에서 모은 글이라 올리지 않음. python lm_data.py 로 다시 만든다.
 Ai_study_hashandConvex/data/
+
+# 공개 데이터셋 (python Ai_study_2Dplanes/benchmarks.py download 로 받는다)
+Ai_study_2Dplanes/data/
