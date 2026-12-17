@@ -69,3 +69,7 @@ Python 3.14, WSL Ubuntu, RTX 4070 에서 실행했습니다.
 - `lm_model.py` 기억으로 어텐션을 대신한 작은 언어 모델
 - `lm_data.py`, `train_lm.py` 사실을 숨긴 글 만들기와 학습
 - `test_hash_memory.py`, `test_lm.py` 테스트
+
+## 만든 방법
+
+이 프로젝트는 AI 코딩 도구의 도움을 받아 만들었습니다.
