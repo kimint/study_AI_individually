@@ -58,7 +58,7 @@
     python visualize.py             # viewer.html
 
 Python 3.14, WSL Ubuntu 에서 확인했습니다. GPU 가 없으면 CPU 로 돌아갑니다.
-`viewer.html` 은 내려받아 브라우저로 열면 바로 볼 수 있습니다.
+`viewer.html` 은 내려받아 브라우저로 열면 바로 볼 수 있습니다. 오른쪽 위 버튼으로 영어로 바꿀 수 있습니다.
 
 ## 파일
 

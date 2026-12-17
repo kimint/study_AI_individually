@@ -7,11 +7,9 @@ A project where I tested an idea that came to me while studying on my own.
 > Instead of adding to and subtracting from weights like a neural network, what if **each feature had its own 2D plane, and learning meant moving closer to the right answer and away from the wrong one**?
 > And if a new feature simply **got a new plane**, could the model avoid forgetting what it learned before?
 
-![Learned planes and the matrix of one object](docs/viewer.png)
+![Learned planes and the matrix of one object](docs/viewer.en.png)
 
-*The screen is in Korean. The planes are, from left to right, color, shape, size, material, and taste. The table below them is the matrix of object 1.*
-
-A question ("What color is it?") selects a plane, the object becomes a point on that plane (orange), and the nearest value (노랑, yellow) is the answer.
+A question ("What color is it?") selects a plane, the object becomes a point on that plane (orange), and the nearest value (yellow) is the answer.
 
 ## Results at a glance
 
@@ -60,7 +58,7 @@ This project does not propose a new method. It shares its principles with the wo
     python visualize.py             # viewer.html
 
 Tested with Python 3.14 on WSL Ubuntu. It runs on the CPU if there is no GPU.
-To use `viewer.html`, download it and open it in a browser.
+To use `viewer.html`, download it and open it in a browser. The button at the top right switches it to English.
 
 ## Files
 
