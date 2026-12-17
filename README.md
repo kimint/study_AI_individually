@@ -1,5 +1,7 @@
 # study_AI_individually
 
+**한국어** | [English](README.en.md)
+
 혼자 AI를 공부하며 떠올린 아이디어를 작게 구현하고 실험해 보는 저장소입니다.
 잘 된 결과뿐 아니라 안 된 것과 한계도 함께 기록합니다.
 
